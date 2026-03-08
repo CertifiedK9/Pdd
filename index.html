@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✞〘𝕮𝖍𝖆𝖔𝖘〙✞ - Pokemon Auction</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            font-family: 'Crimson Text', serif;
+            overflow-x: hidden;
+        }
+
+        .chaos-title {
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            background: linear-gradient(180deg, #ffffff 0%, #ff0000 50%, #8b0000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.1em;
+            filter: drop-shadow(0 0 30px rgba(255, 0, 0, 0.5));
+        }
+
+        .blood-drip {
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent 0%, #ff0000 50%, transparent 100%);
+            margin: 0 auto;
+            position: relative;
+            animation: drip 3s infinite;
+        }
+
+        .blood-drip::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 20px solid #ff0000;
+            animation: drop 3s infinite;
+        }
+
+        @keyframes drip {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes drop {
+            0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+            50% { transform: translateX(-50%) translateY(10px); opacity: 0.5; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .chaos-btn {
+            background: linear-gradient(135deg, #8b0000 0%, #ff0000 100%);
+            color: white;
+            border: 2px solid #ff0000;
+            padding: 12px 32px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+        }
+
+        .chaos-btn:hover {
+            background: linear-gradient(135deg, #ff0000 0%, #ff4444 100%);
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .chaos-btn-secondary {
+            background: transparent;
+            color: #ff0000;
+            border: 2px solid #ff0000;
+            padding: 12px 32px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .chaos-btn-secondary:hover {
+            background: rgba(255, 0, 0, 0.1);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+        }
+
+        .supreme-lord-btn {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #000;
+            border: 2px solid #ffd700;
+            padding: 12px 32px;
+            font-size: 18px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .supreme-lord-btn:hover {
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.8);
+            transform: scale(1.05);
+        }
+
+        .auth-container {
+            background: rgba(139, 0, 0, 0.2);
+            border: 2px solid #ff0000;
+            padding: 48px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .chaos-input {
+            width: 100%;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #ff0000;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            margin-bottom: 16px;
+        }
+
+        .chaos-input:focus {
+            outline: none;
+            border-color: #ff4444;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background: linear-gradient(180deg, #1a0000 0%, #000000 100%);
+            border: 2px solid #ff0000;
+            padding: 48px;
+            border-radius: 8px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 0 60px rgba(255, 0, 0, 0.5);
+        }
+
+        .dreadcorps-notice {
+            background: rgba(139, 0, 0, 0.2);
+            border: 3px solid #ff0000;
+            padding: 64px;
+            border-radius: 8px;
+            box-shadow: 0 0 80px rgba(255, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        .nav-bar {
+            background: linear-gradient(180deg, #1a0000 0%, #000000 100%);
+            border-bottom: 2px solid #ff0000;
+            padding: 20px 32px;
+            box-shadow: 0 4px 30px rgba(255, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-link:hover {
+            color: #ff0000;
+        }
+
+        .nav-link.active {
+            color: #ff0000;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        .user-status {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-left: 8px;
+        }
+
+        .status-online {
+            background: #00ff00;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+
+        .status-offline {
+            background: #666;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.4) 100%);
+            border: 2px solid #ff0000;
+            padding: 24px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(255, 0, 0, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(255, 0, 0, 0.4);
+        }
+
+        .chat-container {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #ff0000;
+            border-radius: 8px;
+            padding: 24px;
+            max-height: 600px;
+            overflow-y: auto;
+            margin-top: 32px;
+        }
+
+        .chat-message {
+            background: rgba(139, 0, 0, 0.1);
+            border-left: 3px solid #ff0000;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-radius: 4px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .chat-message.event-message {
+            background: rgba(255, 215, 0, 0.1);
+            border-left-color: #ffd700;
+        }
+
+        .chat-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid #ff0000;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .chat-content {
+            flex: 1;
+        }
+
+        .chat-username {
+            font-weight: 700;
+            color: #ff0000;
+            margin-bottom: 4px;
+        }
+
+        .chat-text {
+            color: #fff;
+            line-height: 1.5;
+        }
+
+        .chat-timestamp {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #ff0000;
+            color: white;
+            border-radius: 4px;
+        }
+
+        .profile-section {
+            background: rgba(139, 0, 0, 0.2);
+            border: 2px solid #ff0000;
+            padding: 32px;
+            border-radius: 8px;
+            margin-top: 32px;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid #ff0000;
+            margin: 0 auto 24px;
+            display: block;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+        }
+
+        .mt-4 {
+            margin-top: 16px;
+        }
+
+        .mb-4 {
+            margin-bottom: 16px;
+        }
+
+        .clan-card {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.5) 100%);
+            border: 2px solid #ff0000;
+            padding: 32px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .clan-card:hover {
+            border-color: #ff4444;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+        }
+
+        .clan-war {
+            border-color: #ffd700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .supreme-panel {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(139, 0, 0, 0.2) 100%);
+            border: 3px solid #ffd700;
+            padding: 32px;
+            border-radius: 8px;
+            margin-top: 32px;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+        }
+
+        .supreme-section {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #ffd700;
+            padding: 24px;
+            border-radius: 8px;
+            margin-top: 24px;
+        }
+
+        .avatar-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .avatar-option {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            object-fit: cover;
+        }
+
+        .avatar-option:hover {
+            border-color: #ff0000;
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+
+        .avatar-option.selected {
+            border-color: #ffd700;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+        }
+
+        .ranking-item {
+            background: rgba(139, 0, 0, 0.2);
+            border: 2px solid #ff0000;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .ranking-item:hover {
+            background: rgba(139, 0, 0, 0.3);
+            border-color: #ff4444;
+        }
+
+        .ranking-number {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #ffd700;
+            min-width: 50px;
+        }
+
+        .ranking-user-info {
+            flex: 1;
+            margin-left: 16px;
+        }
+
+        .ranking-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .bid-item {
+            background: rgba(139, 0, 0, 0.2);
+            border: 2px solid #ff0000;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .bid-accept-btn {
+            background: linear-gradient(135deg, #00ff00 0%, #00cc00 100%);
+            color: #000;
+            border: 2px solid #00ff00;
+            padding: 8px 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .bid-accept-btn:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+            transform: scale(1.05);
+        }
+
+        .bid-reject-btn {
+            background: transparent;
+            color: #ff0000;
+            border: 2px solid #ff0000;
+            padding: 8px 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            margin-left: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .bid-reject-btn:hover {
+            background: rgba(255, 0, 0, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .nav-bar {
+                flex-direction: column;
+                gap: 16px;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="modal-overlay">
+        <div class="auth-container animate-fadeIn">
+            <h1 class="chaos-title" style="text-align: center; font-size: 3rem; margin-bottom: 16px;">
+                ✞〘𝕮𝖍𝖆𝖔𝖘〙✞
+            </h1>
+            <div class="blood-drip" style="margin-bottom: 48px;"></div>
+            
+            <input type="text" id="login-username" class="chaos-input" placeholder="Username">
+            <input type="password" id="login-password" class="chaos-input" placeholder="Password">
+            <input type="text" id="login-whatsapp" class="chaos-input" placeholder="WhatsApp Number">
+            
+            <button class="chaos-btn" style="width: 100%; margin-bottom: 16px;" onclick="login()">ENTER THE CHAOS</button>
+            <button class="chaos-btn-secondary" style="width: 100%;" onclick="register()">JOIN DREADCORPS</button>
+        </div>
+    </div>
+
+    <!-- DreadCorps Acceptance Screen -->
+    <div id="dreadcorps-screen" class="modal-overlay hidden">
+        <div class="dreadcorps-notice animate-fadeIn">
+            <h1 class="chaos-title" style="font-size: 3.5rem; margin-bottom: 24px;">
+                ✞ WELCOME TO DREADCORPS ✞
+            </h1>
+            <div class="blood-drip" style="margin-bottom: 48px;"></div>
+            
+            <p style="font-size: 1.5rem; line-height: 2; margin-bottom: 48px; color: #ff0000;">
+                You have been summoned to join the most feared clan in existence.<br>
+                Do you accept the blood oath?
+            </p>
+            
+            <button class="chaos-btn" style="padding: 20px 48px; font-size: 1.5rem; margin-right: 16px;" onclick="acceptDreadCorps()">
+                I ACCEPT
+            </button>
+            <button class="chaos-btn-secondary" style="padding: 20px 48px; font-size: 1.5rem;" onclick="declineDreadCorps()">
+                I DECLINE
+            </button>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="hidden">
+        <!-- Navigation -->
+        <nav class="nav-bar">
+            <div>
+                <h1 class="chaos-title" style="font-size: 2rem;">✞〘𝕮𝖍𝖆𝖔𝖘〙✞</h1>
+            </div>
+            <div class="nav-links">
+                <span class="nav-link active" onclick="navigateTo('home')">Home</span>
+                <span class="nav-link" onclick="navigateTo('chat')">Global Chat</span>
+                <span class="nav-link" onclick="navigateTo('clans')">Clans</span>
+                <span class="nav-link" onclick="navigateTo('auctions')">Auctions</span>
+                <span class="nav-link" onclick="navigateTo('profile')">Profile</span>
+                <span id="supreme-nav-link" class="nav-link hidden" onclick="navigateTo('supreme')">⚡ Supreme Panel</span>
+                <button class="chaos-btn-secondary" style="padding: 8px 16px; font-size: 14px;" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Home Page -->
+        <div id="page-home" class="container">
+            <h2 class="chaos-title" style="font-size: 2.5rem; text-align: center; margin-bottom: 32px;">
+                Welcome to the Chaos Realm
+            </h2>
+            <div class="blood-drip" style="margin-bottom: 48px;"></div>
+            
+            <div class="profile-section">
+                <h3 style="font-size: 1.8rem; margin-bottom: 24px; text-align: center;">Your Profile</h3>
+                <img id="home-profile-pic" src="" alt="Profile" class="profile-pic">
+                <div style="text-align: center;">
+                    <h4 id="home-username" style="font-size: 2rem; margin-bottom: 8px;"></h4>
+                    <p id="home-rank" style="font-size: 1.2rem; color: #ffd700; margin-bottom: 16px;"></p>
+                    <p id="home-whatsapp" style="color: #aaa;"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Global Chat -->
+        <div id="page-chat" class="container hidden">
+            <h2 class="chaos-title" style="font-size: 2.5rem; text-align: center; margin-bottom: 32px;">
+                Global Chat
+            </h2>
+            <div class="blood-drip" style="margin-bottom: 48px;"></div>
+            
+            <div class="chat-container" id="chat-messages"></div>
+            
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" class="chat-input" placeholder="Send a message...">
+                <button class="chaos-btn" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+
+        <!-- Clans -->
+        <div id="page-clans" class="container hidden">
+            <h2 class="chaos-title" style="font-size: 2.5rem; text-align: center; margin-bottom: 32px;">
+                Clans of Chaos
+            </h2>
+            <div class="blood-drip" style="margin-bottom: 48px;"></div>
+            
+            <button class="chaos-btn mb-4" onclick="showCreateClan()">Create New Clan</button>
+            
+            <div class="grid" id="clans-list"></div>
+        </div>
+
+        <!-- Auctions -->
+        <div id="page-auctions" class="container hidden">
+            <h2 class="chaos-title" style="font-size: 2.5rem; text-align: center; margin-bottom: 32px;">
+                Card Auctions
+            </h2>
+            <div class="blood-drip" style="margin-bottom: 48px;"></div>
+            
+            <button class="chaos-btn mb-4" onclick="showCreateAuction()">Create Auction</button>
+            
+            <div class="grid" id="auctions-list"></div>
+        </div>
+
+        <!-- Profile -->
+        <div id="page-profile" class="container hidden">
+            <h2 class="chaos-title" style="font-size: 2.5rem; text-align: center; margin-bottom: 32px;">
+                Your Profile
+            </h2>
+            <div class="blood-drip" style="margin-bottom: 48px;"></div>
+            
+            <div class="profile-section">
+                <img id="profile-pic" src="" alt="Profile" class="profile-pic">
+                
+                <div style="max-width: 600px; margin: 0 auto;">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 16px;">Select Profile Picture</h3>
+                    <div class="avatar-gallery" id="avatar-gallery"></div>
+                    
+                    <h3 style="font-size: 1.5rem; margin-top: 32px; margin-bottom: 16px;">Profile Information</h3>
+                    <input type="text" id="profile-username" class="chaos-input" placeholder="Username" readonly>
+                    <input type="text" id="profile-rank" class="chaos-input" placeholder="Rank" readonly>
+                    <input type="text" id="profile-whatsapp" class="chaos-input" placeholder="WhatsApp Number">
+                    
+                    <button class="chaos-btn mt-4" style="width: 100%;" onclick="updateProfile()">Update Profile</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Supreme Dashboard -->
+        <div id="page-supreme" class="container hidden">
+            <h2 class="chaos-title" style="font-size: 2.5rem; text-align: center; margin-bottom: 32px;">
+                ⚡ SUPREME LORD COMMAND CENTER ⚡
+            </h2>
+            <div class="blood-drip" style="margin-bottom: 48px;"></div>
+
+            <!-- Card Bidding Acceptance Panel -->
+            <div class="supreme-panel">
+                <h3 style="font-size: 2rem; margin-bottom: 24px; color: #ffd700;">💰 Card Bidding Management</h3>
+                
+                <div class="supreme-section">
+                    <h4 style="font-size: 1.5rem; margin-bottom: 16px;">Active Bids Awaiting Approval</h4>
+                    <div id="active-bids-list"></div>
+                </div>
+            </div>
+
+            <!-- Ranking Management Panel -->
+            <div class="supreme-panel">
+                <h3 style="font-size: 2rem; margin-bottom: 24px; color: #ffd700;">🏆 User Ranking System</h3>
+                
+                <div class="supreme-section">
+                    <h4 style="font-size: 1.5rem; margin-bottom: 16px;">Drag to Reorder Rankings</h4>
+                    <div id="rankings-list"></div>
+                    <button class="supreme-lord-btn mt-4" onclick="saveRankings()">Save Rankings</button>
+                </div>
+            </div>
+
+            <!-- Pending Auctions Panel -->
+            <div class="supreme-panel">
+                <h3 style="font-size: 2rem; margin-bottom: 24px; color: #ffd700;">📋 Pending Auction Approvals</h3>
+                
+                <div class="supreme-section">
+                    <div id="pending-auctions-list"></div>
+                </div>
+            </div>
+
+            <!-- User Management -->
+            <div class="supreme-panel">
+                <h3 style="font-size: 2rem; margin-bottom: 24px; color: #ffd700;">👥 User Management</h3>
+                
+                <div class="supreme-section">
+                    <div id="supreme-users-list"></div>
+                </div>
+            </div>
+
+            <!-- Event Notice -->
+            <div class="supreme-panel">
+                <h3 style="font-size: 2rem; margin-bottom: 24px; color: #ffd700;">📢 Send Event Notice</h3>
+                
+                <div class="supreme-section">
+                    <input type="text" id="event-message" class="chaos-input" placeholder="Event Message">
+                    <input type="datetime-local" id="event-time" class="chaos-input">
+                    <button class="supreme-lord-btn mt-4" onclick="sendEventNotice()">Send Event Notice</button>
+                </div>
+            </div>
+
+            <!-- Custom Ranks -->
+            <div class="supreme-panel">
+                <h3 style="font-size: 2rem; margin-bottom: 24px; color: #ffd700;">⚔️ Create Custom Ranks</h3>
+                
+                <div class="supreme-section">
+                    <input type="text" id="custom-rank-name" class="chaos-input" placeholder="Custom Rank Name">
+                    <button class="supreme-lord-btn mt-4" onclick="createCustomRank()">Create Rank</button>
+                    
+                    <div id="custom-ranks-list" style="margin-top: 24px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Avatar Gallery - predefined avatars
+        const avatarGallery = [
+            'https://api.dicebear.com/7.x/avataaars/svg?seed=Felix',
+            'https://api.dicebear.com/7.x/avataaars/svg?seed=Aneka',
+            'https://api.dicebear.com/7.x/avataaars/svg?seed=Shadow',
+            'https://api.dicebear.com/7.x/avataaars/svg?seed=Chaos',
+            'https://api.dicebear.com/7.x/avataaars/svg?seed=DreadLord',
+            'https://api.dicebear.com/7.x/avataaars/svg?seed=Reaper',
+            'https://api.dicebear.com/7.x/avataaars/svg?seed=Demon',
+            'https://api.dicebear.com/7.x/avataaars/svg?seed=Ghost',
+            'https://api.dicebear.com/7.x/adventurer/svg?seed=Midnight',
+            'https://api.dicebear.com/7.x/adventurer/svg?seed=Blood',
+            'https://api.dicebear.com/7.x/adventurer/svg?seed=Death',
+            'https://api.dicebear.com/7.x/adventurer/svg?seed=Chaos',
+            'https://api.dicebear.com/7.x/bottts/svg?seed=Robot1',
+            'https://api.dicebear.com/7.x/bottts/svg?seed=Robot2',
+            'https://api.dicebear.com/7.x/personas/svg?seed=Dark',
+            'https://api.dicebear.com/7.x/personas/svg?seed=Night',
+            'https://api.dicebear.com/7.x/pixel-art/svg?seed=Pixel1',
+            'https://api.dicebear.com/7.x/pixel-art/svg?seed=Pixel2',
+            'https://api.dicebear.com/7.x/lorelei/svg?seed=Warrior',
+            'https://api.dicebear.com/7.x/lorelei/svg?seed=Mage',
+        ];
+
+        // Data Storage
+        let users = JSON.parse(localStorage.getItem('chaosUsers')) || [];
+        let currentUser = null;
+        let chatMessages = JSON.parse(localStorage.getItem('chaosMessages')) || [];
+        let clans = JSON.parse(localStorage.getItem('chaosClans')) || [];
+        let cardAuctions = JSON.parse(localStorage.getItem('chaosAuctions')) || [];
+        let customRanks = JSON.parse(localStorage.getItem('chaosCustomRanks')) || [];
+        let userRankings = JSON.parse(localStorage.getItem('chaosRankings')) || [];
+
+        // Initialize DreadCorps clan
+        if (clans.length === 0) {
+            clans.push({
+                id: 'dreadcorps',
+                name: '✞ DREADCORPS ✞',
+                leaderId: 'system',
+                leaderName: 'Supreme Lord',
+                members: [],
+                atWar: false,
+                warWith: null,
+                createdAt: new Date().toISOString(),
+            });
+            saveData();
+        }
+
+        function saveData() {
+            localStorage.setItem('chaosUsers', JSON.stringify(users));
+            localStorage.setItem('chaosMessages', JSON.stringify(chatMessages));
+            localStorage.setItem('chaosClans', JSON.stringify(clans));
+            localStorage.setItem('chaosAuctions', JSON.stringify(cardAuctions));
+            localStorage.setItem('chaosCustomRanks', JSON.stringify(customRanks));
+            localStorage.setItem('chaosRankings', JSON.stringify(userRankings));
+        }
+
+        function initApp() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showMainApp();
+            }
+        }
+
+        function register() {
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+            const whatsapp = document.getElementById('login-whatsapp').value;
+
+            if (!username || !password || !whatsapp) {
+                alert('Please fill all fields');
+                return;
+            }
+
+            if (users.find(u => u.username === username)) {
+                alert('Username already exists');
+                return;
+            }
+
+            const newUser = {
+                id: `user_${Date.now()}`,
+                username: username,
+                password: password,
+                whatsapp: whatsapp,
+                rank: 'Recruit',
+                rankNumber: users.length + 1,
+                profilePic: avatarGallery[0],
+                isOnline: true,
+                createdAt: new Date().toISOString(),
+            };
+
+            users.push(newUser);
+            saveData();
+            
+            // Show DreadCorps acceptance screen
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('dreadcorps-screen').classList.remove('hidden');
+            
+            currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        }
+
+        function acceptDreadCorps() {
+            const dreadcorps = clans.find(c => c.id === 'dreadcorps');
+            if (dreadcorps && !dreadcorps.members.includes(currentUser.id)) {
+                dreadcorps.members.push(currentUser.id);
+                saveData();
+            }
+            
+            document.getElementById('dreadcorps-screen').classList.add('hidden');
+            showMainApp();
+        }
+
+        function declineDreadCorps() {
+            alert('You have declined to join DreadCorps. You may join later through the Clans page.');
+            document.getElementById('dreadcorps-screen').classList.add('hidden');
+            showMainApp();
+        }
+
+        function login() {
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                user.isOnline = true;
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                users = users.map(u => u.id === user.id ? user : u);
+                saveData();
+                
+                document.getElementById('login-screen').classList.add('hidden');
+                showMainApp();
+            } else {
+                alert('Invalid credentials');
+            }
+        }
+
+        function logout() {
+            if (currentUser) {
+                users = users.map(u => {
+                    if (u.id === currentUser.id) {
+                        return { ...u, isOnline: false };
+                    }
+                    return u;
+                });
+                saveData();
+            }
+            
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            document.getElementById('main-app').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+
+        function showMainApp() {
+            document.getElementById('main-app').classList.remove('hidden');
+            
+            // Show Supreme Panel link if user is Supreme Lord
+            if (currentUser && currentUser.rank === 'Supreme Lord') {
+                document.getElementById('supreme-nav-link').classList.remove('hidden');
+            }
+            
+            navigateTo('home');
+        }
+
+        function navigateTo(page) {
+            // Hide all pages
+            document.querySelectorAll('[id^="page-"]').forEach(p => p.classList.add('hidden'));
+            
+            // Show selected page
+            document.getElementById(`page-${page}`).classList.remove('hidden');
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            event.target?.classList.add('active');
+            
+            // Render page content
+            switch(page) {
+                case 'home':
+                    renderHome();
+                    break;
+                case 'chat':
+                    renderChat();
+                    break;
+                case 'clans':
+                    renderClans();
+                    break;
+                case 'auctions':
+                    renderAuctions();
+                    break;
+                case 'profile':
+                    renderProfile();
+                    break;
+                case 'supreme':
+                    renderSupremeDashboard();
+                    break;
+            }
+        }
+
+        function renderHome() {
+            if (!currentUser) return;
+            
+            document.getElementById('home-profile-pic').src = currentUser.profilePic;
+            document.getElementById('home-username').textContent = currentUser.username;
+            document.getElementById('home-rank').textContent = `${currentUser.rank} #${currentUser.rankNumber}`;
+            document.getElementById('home-whatsapp').textContent = `WhatsApp: ${currentUser.whatsapp}`;
+        }
+
+        // Chat
+        function renderChat() {
+            const container = document.getElementById('chat-messages');
+            container.innerHTML = chatMessages.map(msg => {
+                const isEvent = msg.isEvent || false;
+                return `
+                    <div class="chat-message ${isEvent ? 'event-message' : ''}">
+                        <img src="${msg.profilePic}" alt="${msg.username}" class="chat-avatar">
+                        <div class="chat-content">
+                            <div class="chat-username">${msg.username}</div>
+                            <div class="chat-text">${msg.content}</div>
+                            <div class="chat-timestamp">${new Date(msg.timestamp).toLocaleString()}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const content = input.value.trim();
+            
+            if (!content || !currentUser) return;
+            
+            const message = {
+                id: `msg_${Date.now()}`,
+                userId: currentUser.id,
+                username: currentUser.username,
+                profilePic: currentUser.profilePic,
+                content: content,
+                timestamp: new Date().toISOString(),
+                isEvent: false,
+            };
+            
+            chatMessages.push(message);
+            saveData();
+            input.value = '';
+            renderChat();
+        }
+
+        // Profile
+        function renderProfile() {
+            if (!currentUser) return;
+            
+            document.getElementById('profile-pic').src = currentUser.profilePic;
+            document.getElementById('profile-username').value = currentUser.username;
+            document.getElementById('profile-rank').value = `${currentUser.rank} #${currentUser.rankNumber}`;
+            document.getElementById('profile-whatsapp').value = currentUser.whatsapp;
+            
+            // Render avatar gallery
+            const gallery = document.getElementById('avatar-gallery');
+            gallery.innerHTML = avatarGallery.map((avatar, idx) => `
+                <img 
+                    src="${avatar}" 
+                    class="avatar-option ${currentUser.profilePic === avatar ? 'selected' : ''}" 
+                    onclick="selectAvatar('${avatar}')"
+                    alt="Avatar ${idx + 1}"
+                >
+            `).join('');
+        }
+
+        let selectedAvatar = null;
+
+        function selectAvatar(avatarUrl) {
+            selectedAvatar = avatarUrl;
+            
+            // Update UI
+            document.querySelectorAll('.avatar-option').forEach(img => {
+                img.classList.remove('selected');
+                if (img.src === avatarUrl) {
+                    img.classList.add('selected');
+                }
+            });
+            
+            document.getElementById('profile-pic').src = avatarUrl;
+        }
+
+        function updateProfile() {
+            const whatsapp = document.getElementById('profile-whatsapp').value;
+            
+            if (!whatsapp) {
+                alert('WhatsApp number is required');
+                return;
+            }
+            
+            users = users.map(u => {
+                if (u.id === currentUser.id) {
+                    return { 
+                        ...u, 
+                        whatsapp: whatsapp,
+                        profilePic: selectedAvatar || u.profilePic
+                    };
+                }
+                return u;
+            });
+            
+            currentUser = users.find(u => u.id === currentUser.id);
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            saveData();
+            
+            alert('Profile updated successfully!');
+            renderProfile();
+        }
+
+        // Clans
+        function renderClans() {
+            const list = document.getElementById('clans-list');
+            list.innerHTML = clans.map(clan => `
+                <div class="clan-card ${clan.atWar ? 'clan-war' : ''}">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 12px;">${clan.name}</h3>
+                    <p style="color: #aaa; margin-bottom: 8px;">Leader: ${clan.leaderName}</p>
+                    <p style="color: #aaa; margin-bottom: 8px;">Members: ${clan.members.length}</p>
+                    ${clan.atWar ? `<p style="color: #ffd700; font-weight: bold;">⚔️ AT WAR with ${clan.warWith}</p>` : ''}
+                    ${currentUser && !clan.members.includes(currentUser.id) ? 
+                        `<button class="chaos-btn mt-4" onclick="joinClan('${clan.id}')">Join Clan</button>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function showCreateClan() {
+            const clanName = prompt('Enter clan name:');
+            if (clanName && currentUser) {
+                const newClan = {
+                    id: `clan_${Date.now()}`,
+                    name: clanName,
+                    leaderId: currentUser.id,
+                    leaderName: currentUser.username,
+                    members: [currentUser.id],
+                    atWar: false,
+                    warWith: null,
+                    createdAt: new Date().toISOString(),
+                };
+                clans.push(newClan);
+                saveData();
+                renderClans();
+            }
+        }
+
+        function joinClan(clanId) {
+            if (!currentUser) return;
+            clans = clans.map(clan => {
+                if (clan.id === clanId && !clan.members.includes(currentUser.id)) {
+                    return { ...clan, members: [...clan.members, currentUser.id] };
+                }
+                return clan;
+            });
+            saveData();
+            renderClans();
+        }
+
+        // Auctions
+        function renderAuctions() {
+            const list = document.getElementById('auctions-list');
+            const approvedAuctions = cardAuctions.filter(a => a.approved);
+            
+            list.innerHTML = approvedAuctions.length ? approvedAuctions.map(auction => `
+                <div class="card">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 12px;">${auction.cardName}</h3>
+                    <p style="color: #ffd700; font-size: 1.2rem; margin-bottom: 8px;">Tier: ${auction.tier}</p>
+                    <p style="color: #aaa;">By: ${auction.createdBy}</p>
+                    <p style="color: #aaa; margin-top: 8px;">Highest Bid: $${auction.highestBid || 0}</p>
+                    ${auction.highestBidder ? `<p style="color: #ffd700;">Leading: ${auction.highestBidder}</p>` : ''}
+                    <button class="chaos-btn mt-4" onclick="placeBid('${auction.id}')">Place Bid</button>
+                </div>
+            `).join('') : '<p style="text-align: center; color: #aaa; padding: 48px;">No approved auctions yet</p>';
+        }
+
+        function showCreateAuction() {
+            const cardName = prompt('Enter card name:');
+            if (!cardName) return;
+            
+            const tier = prompt('Enter card tier (S, 5, or 6):');
+            if (!tier || !['S', '5', '6'].includes(tier)) {
+                alert('Invalid tier. Must be S, 5, or 6');
+                return;
+            }
+
+            const newAuction = {
+                id: `auction_${Date.now()}`,
+                cardName: cardName,
+                tier: tier,
+                createdBy: currentUser.username,
+                createdById: currentUser.id,
+                approved: false,
+                highestBid: 0,
+                highestBidder: null,
+                bids: [],
+                createdAt: new Date().toISOString(),
+            };
+
+            cardAuctions.push(newAuction);
+            saveData();
+            alert('Card auction created! Awaiting Supreme Lord approval.');
+        }
+
+        function placeBid(auctionId) {
+            const amount = prompt('Enter bid amount ($):');
+            if (amount && !isNaN(amount) && parseFloat(amount) > 0) {
+                const bidAmount = parseFloat(amount);
+                const auction = cardAuctions.find(a => a.id === auctionId);
+                
+                if (bidAmount <= auction.highestBid) {
+                    alert(`Bid must be higher than current highest bid of $${auction.highestBid}`);
+                    return;
+                }
+                
+                cardAuctions = cardAuctions.map(a => {
+                    if (a.id === auctionId) {
+                        const newBid = {
+                            id: `bid_${Date.now()}`,
+                            userId: currentUser.id,
+                            username: currentUser.username,
+                            amount: bidAmount,
+                            timestamp: new Date().toISOString(),
+                            accepted: false
+                        };
+                        
+                        return { 
+                            ...a, 
+                            highestBid: bidAmount, 
+                            highestBidder: currentUser.username,
+                            bids: [...(a.bids || []), newBid]
+                        };
+                    }
+                    return a;
+                });
+                saveData();
+                renderAuctions();
+                alert('Bid placed successfully! Awaiting Supreme Lord acceptance.');
+            }
+        }
+
+        // Supreme Dashboard
+        function renderSupremeDashboard() {
+            if (!currentUser || currentUser.rank !== 'Supreme Lord') {
+                navigateTo('home');
+                return;
+            }
+
+            // Active Bids Management
+            renderActiveBids();
+            
+            // Rankings Management
+            renderRankings();
+
+            // Users List
+            const usersList = document.getElementById('supreme-users-list');
+            usersList.innerHTML = users.map(user => `
+                <div style="padding: 12px; border-bottom: 1px solid rgba(255,0,0,0.3);">
+                    <img src="${user.profilePic}" style="width: 40px; height: 40px; border-radius: 50%; vertical-align: middle; margin-right: 12px;">
+                    <strong>${user.username}</strong>
+                    <span class="user-status ${user.isOnline ? 'status-online' : 'status-offline'}"></span>
+                    <p style="font-size: 0.9rem; color: #aaa; margin-top: 4px;">WhatsApp: ${user.whatsapp}</p>
+                    <p style="font-size: 0.9rem; color: #aaa;">Rank: ${user.rank} #${user.rankNumber}</p>
+                    <button class="chaos-btn-secondary" onclick="changeUserRank('${user.id}')" style="margin-top: 8px; padding: 6px 12px; font-size: 0.9rem;">
+                        Change Rank
+                    </button>
+                </div>
+            `).join('');
+
+            // Pending Auctions
+            const pendingList = document.getElementById('pending-auctions-list');
+            const pending = cardAuctions.filter(a => !a.approved);
+            pendingList.innerHTML = pending.length ? pending.map(auction => `
+                <div style="padding: 12px; border-bottom: 1px solid rgba(255,0,0,0.3);">
+                    <strong>${auction.cardName}</strong> (Tier ${auction.tier})
+                    <p style="font-size: 0.9rem; color: #aaa;">By: ${auction.createdBy}</p>
+                    <button class="chaos-btn" onclick="approveAuction('${auction.id}')" style="margin-top: 8px; padding: 6px 12px; font-size: 0.9rem;">
+                        Approve
+                    </button>
+                    <button class="bid-reject-btn" onclick="rejectAuction('${auction.id}')" style="padding: 6px 12px; font-size: 0.9rem;">
+                        Reject
+                    </button>
+                </div>
+            `).join('') : '<p style="color: #aaa;">No pending auctions</p>';
+
+            // Custom Ranks
+            const ranksList = document.getElementById('custom-ranks-list');
+            ranksList.innerHTML = customRanks.map(rank => `
+                <div style="padding: 8px; background: rgba(255,0,0,0.1); margin-top: 8px; border-radius: 4px;">
+                    ${rank.name}
+                </div>
+            `).join('');
+        }
+
+        function renderActiveBids() {
+            const bidsList = document.getElementById('active-bids-list');
+            const activeBids = [];
+            
+            cardAuctions.forEach(auction => {
+                if (auction.bids && auction.bids.length > 0) {
+                    auction.bids.forEach(bid => {
+                        if (!bid.accepted && !bid.rejected) {
+                            activeBids.push({
+                                ...bid,
+                                auctionId: auction.id,
+                                cardName: auction.cardName,
+                                tier: auction.tier
+                            });
+                        }
+                    });
+                }
+            });
+            
+            bidsList.innerHTML = activeBids.length ? activeBids.map(bid => `
+                <div class="bid-item">
+                    <h4 style="font-size: 1.2rem; margin-bottom: 8px;">${bid.cardName} (Tier ${bid.tier})</h4>
+                    <p style="color: #aaa;">Bidder: ${bid.username}</p>
+                    <p style="color: #ffd700; font-size: 1.3rem; margin-top: 8px;">Bid Amount: $${bid.amount}</p>
+                    <p style="color: #888; font-size: 0.9rem; margin-top: 4px;">${new Date(bid.timestamp).toLocaleString()}</p>
+                    <button class="bid-accept-btn" onclick="acceptBid('${bid.auctionId}', '${bid.id}')">
+                        ✓ Accept Bid
+                    </button>
+                    <button class="bid-reject-btn" onclick="rejectBid('${bid.auctionId}', '${bid.id}')">
+                        ✗ Reject Bid
+                    </button>
+                </div>
+            `).join('') : '<p style="color: #aaa;">No pending bids</p>';
+        }
+
+        function acceptBid(auctionId, bidId) {
+            cardAuctions = cardAuctions.map(a => {
+                if (a.id === auctionId) {
+                    const updatedBids = a.bids.map(b => {
+                        if (b.id === bidId) {
+                            return { ...b, accepted: true };
+                        }
+                        return b;
+                    });
+                    return { ...a, bids: updatedBids };
+                }
+                return a;
+            });
+            saveData();
+            renderSupremeDashboard();
+            alert('Bid accepted!');
+        }
+
+        function rejectBid(auctionId, bidId) {
+            cardAuctions = cardAuctions.map(a => {
+                if (a.id === auctionId) {
+                    const updatedBids = a.bids.map(b => {
+                        if (b.id === bidId) {
+                            return { ...b, rejected: true };
+                        }
+                        return b;
+                    });
+                    return { ...a, bids: updatedBids };
+                }
+                return a;
+            });
+            saveData();
+            renderSupremeDashboard();
+            alert('Bid rejected!');
+        }
+
+        function renderRankings() {
+            // Initialize rankings if empty
+            if (userRankings.length === 0) {
+                userRankings = users.map((user, idx) => ({
+                    userId: user.id,
+                    position: idx + 1
+                }));
+                saveData();
+            }
+            
+            const rankingsList = document.getElementById('rankings-list');
+            const sortedUsers = [...users].sort((a, b) => {
+                const rankA = userRankings.find(r => r.userId === a.id)?.position || 999;
+                const rankB = userRankings.find(r => r.userId === b.id)?.position || 999;
+                return rankA - rankB;
+            });
+            
+            rankingsList.innerHTML = sortedUsers.map((user, idx) => `
+                <div class="ranking-item" draggable="true" data-user-id="${user.id}" ondragstart="dragStart(event)" ondragover="dragOver(event)" ondrop="drop(event)">
+                    <div class="ranking-number">#${idx + 1}</div>
+                    <div class="ranking-user-info">
+                        <img src="${user.profilePic}" style="width: 40px; height: 40px; border-radius: 50%; vertical-align: middle; margin-right: 12px;">
+                        <strong style="font-size: 1.2rem;">${user.username}</strong>
+                        <p style="color: #aaa; margin-top: 4px;">${user.rank}</p>
+                    </div>
+                    <div class="ranking-controls">
+                        <button class="chaos-btn-secondary" onclick="moveRanking('${user.id}', 'up')" style="padding: 8px 16px; font-size: 0.9rem;">
+                            ↑
+                        </button>
+                        <button class="chaos-btn-secondary" onclick="moveRanking('${user.id}', 'down')" style="padding: 8px 16px; font-size: 0.9rem;">
+                            ↓
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        let draggedElement = null;
+
+        function dragStart(e) {
+            draggedElement = e.target.closest('.ranking-item');
+            e.dataTransfer.effectAllowed = 'move';
+        }
+
+        function dragOver(e) {
+            if (e.preventDefault) {
+                e.preventDefault();
+            }
+            e.dataTransfer.dropEffect = 'move';
+            return false;
+        }
+
+        function drop(e) {
+            if (e.stopPropagation) {
+                e.stopPropagation();
+            }
+            
+            const dropTarget = e.target.closest('.ranking-item');
+            if (draggedElement !== dropTarget && dropTarget) {
+                const allItems = Array.from(document.querySelectorAll('.ranking-item'));
+                const draggedIndex = allItems.indexOf(draggedElement);
+                const targetIndex = allItems.indexOf(dropTarget);
+                
+                if (draggedIndex < targetIndex) {
+                    dropTarget.parentNode.insertBefore(draggedElement, dropTarget.nextSibling);
+                } else {
+                    dropTarget.parentNode.insertBefore(draggedElement, dropTarget);
+                }
+                
+                updateRankingPositions();
+            }
+            
+            return false;
+        }
+
+        function moveRanking(userId, direction) {
+            const sortedUsers = [...users].sort((a, b) => {
+                const rankA = userRankings.find(r => r.userId === a.id)?.position || 999;
+                const rankB = userRankings.find(r => r.userId === b.id)?.position || 999;
+                return rankA - rankB;
+            });
+            
+            const currentIndex = sortedUsers.findIndex(u => u.id === userId);
+            const newIndex = direction === 'up' ? currentIndex - 1 : currentIndex + 1;
+            
+            if (newIndex >= 0 && newIndex < sortedUsers.length) {
+                // Swap positions
+                const temp = userRankings.find(r => r.userId === sortedUsers[currentIndex].id);
+                const target = userRankings.find(r => r.userId === sortedUsers[newIndex].id);
+                
+                if (temp && target) {
+                    const tempPos = temp.position;
+                    temp.position = target.position;
+                    target.position = tempPos;
+                }
+                
+                saveData();
+                renderRankings();
+            }
+        }
+
+        function updateRankingPositions() {
+            const items = document.querySelectorAll('.ranking-item');
+            items.forEach((item, idx) => {
+                const userId = item.dataset.userId;
+                const ranking = userRankings.find(r => r.userId === userId);
+                if (ranking) {
+                    ranking.position = idx + 1;
+                }
+            });
+        }
+
+        function saveRankings() {
+            updateRankingPositions();
+            
+            // Update user rank numbers based on rankings
+            users = users.map(user => {
+                const ranking = userRankings.find(r => r.userId === user.id);
+                if (ranking) {
+                    return { ...user, rankNumber: ranking.position };
+                }
+                return user;
+            });
+            
+            saveData();
+            alert('Rankings saved successfully!');
+            renderRankings();
+        }
+
+        function changeUserRank(userId) {
+            const newRank = prompt('Enter new rank:');
+            if (!newRank) return;
+            
+            const newRankNumber = prompt('Enter rank number (1-50):');
+            if (!newRankNumber || isNaN(newRankNumber) || newRankNumber < 1 || newRankNumber > 50) {
+                alert('Invalid rank number');
+                return;
+            }
+
+            users = users.map(u => {
+                if (u.id === userId) {
+                    return { ...u, rank: newRank, rankNumber: parseInt(newRankNumber) };
+                }
+                return u;
+            });
+            saveData();
+            renderSupremeDashboard();
+        }
+
+        function approveAuction(auctionId) {
+            cardAuctions = cardAuctions.map(a => {
+                if (a.id === auctionId) {
+                    return { ...a, approved: true };
+                }
+                return a;
+            });
+            saveData();
+            renderSupremeDashboard();
+            alert('Auction approved!');
+        }
+
+        function rejectAuction(auctionId) {
+            cardAuctions = cardAuctions.filter(a => a.id !== auctionId);
+            saveData();
+            renderSupremeDashboard();
+            alert('Auction rejected!');
+        }
+
+        function sendEventNotice() {
+            const message = document.getElementById('event-message').value;
+            const time = document.getElementById('event-time').value;
+            
+            if (!message || !time) {
+                alert('Please fill in both message and time');
+                return;
+            }
+
+            const notice = {
+                id: `event_${Date.now()}`,
+                userId: 'system',
+                username: '✞ CHAOS EVENT ✞',
+                profilePic: 'https://api.dicebear.com/7.x/avataaars/svg?seed=ChaosEvent',
+                content: `🔔 ${message} - Scheduled for: ${new Date(time).toLocaleString()}`,
+                timestamp: new Date().toISOString(),
+                isEvent: true,
+            };
+
+            chatMessages.push(notice);
+            saveData();
+            document.getElementById('event-message').value = '';
+            document.getElementById('event-time').value = '';
+            alert('Event notice sent to all users!');
+        }
+
+        function createCustomRank() {
+            const rankName = document.getElementById('custom-rank-name').value;
+            if (!rankName) return;
+
+            customRanks.push({
+                id: `rank_${Date.now()}`,
+                name: rankName,
+            });
+            saveData();
+            document.getElementById('custom-rank-name').value = '';
+            renderSupremeDashboard();
+        }
+
+        // Initialize on load
+        window.onload = initApp;
+    </script>
+function renderSupremeDashboard() {
+
+    // USERS PANEL (Ranking control)
+    const usersContainer = document.getElementById("supreme-users-list");
+
+    usersContainer.innerHTML = users.map(user => `
+        <div style="margin-bottom:12px;border-bottom:1px solid red;padding-bottom:10px;">
+            <strong>${user.username}</strong>
+            <div style="margin-top:6px;">
+                Rank Number:
+                <input type="number" value="${user.rankNumber || 0}" 
+                style="width:80px;padding:4px;margin-right:6px;"
+                onchange="updateRankNumber('${user.id}', this.value)">
+            </div>
+        </div>
+    `).join("");
+
+
+    // AUCTION APPROVAL PANEL
+    const pendingContainer = document.getElementById("pending-auctions-list");
+
+    const pending = cardAuctions.filter(a => !a.approved);
+
+    if (pending.length === 0) {
+        pendingContainer.innerHTML = "<p>No pending auctions</p>";
+    } else {
+
+        pendingContainer.innerHTML = pending.map(a => `
+            <div style="border-bottom:1px solid red;margin-bottom:12px;padding-bottom:12px;">
+                <strong>${a.cardName}</strong>
+                <p>Seller: ${a.owner}</p>
+
+                <button class="chaos-btn"
+                    onclick="approveAuction('${a.id}')"
+                    style="padding:6px 12px;margin-right:6px;">
+                    Accept
+                </button>
+
+                <button class="chaos-btn-secondary"
+                    onclick="declineAuction('${a.id}')"
+                    style="padding:6px 12px;">
+                    Decline
+                </button>
+            </div>
+        `).join("");
+
+    }
+
+}function updateRankNumber(userId, newRank) {
+
+    const user = users.find(u => u.id === userId);
+
+    if (user) {
+        user.rankNumber = parseInt(newRank) || 0;
+        saveData();
+        renderRankings();
+    }
+
+}function approveAuction(auctionId) {
+
+    const auction = cardAuctions.find(a => a.id === auctionId);
+
+    if (auction) {
+        auction.approved = true;
+        saveData();
+        renderSupremeDashboard();
+        renderAuctions();
+    }
+
+}
+
+function declineAuction(auctionId) {
+
+    cardAuctions = cardAuctions.filter(a => a.id !== auctionId);
+
+    saveData();
+    renderSupremeDashboard();
+}
+</body>
+</html>
